@@ -1,0 +1,41 @@
+{
+  "id": "com.lopesflix.tv",
+  "version": "1.5.9",
+  "vendor": "Lopesflix",
+  "type": "web",
+  "main": "index.html",
+  "title": "Lopesflix",
+  "appDescription": "Sua biblioteca de filmes e s\u00e9ries.",
+  "keywords": [
+    "streaming",
+    "video",
+    "media",
+    "tv"
+  ],
+  "category": "entertainment",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "splashBackground": "splash.png",
+  "iconColor": "#0e0f12",
+  "handlesRelaunch": true,
+  "resolution": "1920x1080",
+  "transparent": false,
+  "services": [
+    "com.lopesflix.tv.service",
+    "com.lopesflix.tv.plugin.service"
+  ],
+  "requiredPermissions": [
+    "internet",
+    "media.operation",
+    "media.query"
+  ],
+  "requiredACG": [
+    "application.launcher",
+    "application.query",
+    "arc.query",
+    "externalinput.query",
+    "profile.query",
+    "settings.query",
+    "systemconfig.query"
+  ]
+}
