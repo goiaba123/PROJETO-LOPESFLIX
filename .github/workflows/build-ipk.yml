@@ -1,0 +1,45 @@
+name: Build Lopesflix webOS IPK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipk:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --include=dev
+
+      - name: Build webOS IPK
+        run: npm run package:webos
+
+      - name: Verify IPK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s com.lopesflix.tv_1.5.9_all.ipk
+          ls -lh com.lopesflix.tv_1.5.9_all.ipk
+
+      - name: Upload IPK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lopesflix-1.5.9-webOS-IPK
+          path: com.lopesflix.tv_1.5.9_all.ipk
+          if-no-files-found: error
+          retention-days: 14
